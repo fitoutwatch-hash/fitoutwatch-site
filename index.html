@@ -66,12 +66,10 @@
   <p class="lead">The permit data is public, but finding the projects worth a call means hours in city databases. We do that part every week.</p>
 
   <div class="cta-row">
-    <a class="cta" id="cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@getfitoutwatch.com&amp;su=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Request a sample in Gmail</a>
-    <a class="cta" href="https://outlook.office.com/mail/deeplink/compose?to=hello%40getfitoutwatch.com&subject=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Request a sample in Outlook</a>
-    
-    <button class="ghost" type="button" id="copy">Copy email address</button>
+    <a class="cta" id="cta" href="mailto:hello@getfitoutwatch.com?subject=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue.">Request a free sample issue</a>
+    <span class="fb" style="display:none;flex-basis:100%;margin-top:8px;font-size:14px">No email app opened? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@getfitoutwatch.com&amp;su=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Open in Gmail</a> &middot; <a href="https://outlook.office.com/mail/deeplink/compose?to=hello%40getfitoutwatch.com&subject=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Open in Outlook</a> &middot; <a href="#" class="cp">Copy address</a></span>
   </div>
-  <p class="small">Pick your email and a message opens, ready to send. Using something else? <a href="mailto:hello@getfitoutwatch.com?subject=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue.">Open your default mail app</a> or copy <span class="addr">hello@getfitoutwatch.com</span> and write &ldquo;yes&rdquo;. No form, no payment, and the sample is free.</p>
+  <p class="small">Opens an email to <span class="addr">hello@getfitoutwatch.com</span>. Just send it and we reply with the sample. No form, no payment, and the sample is free.</p>
 
   <div class="card" aria-label="Preview of an issue">
     <div class="card-title">A look inside: four projects from the sample issue (filed Nov 9 to Nov 25, 2026)</div>
@@ -115,8 +113,8 @@
   <div class="band">
     <p style="margin-bottom:10px"><strong>Want to see a real issue?</strong></p>
     <div class="cta-row" style="margin:0">
-      <a class="cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@getfitoutwatch.com&amp;su=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Request a sample in Gmail</a>
-    <a class="cta" href="https://outlook.office.com/mail/deeplink/compose?to=hello%40getfitoutwatch.com&subject=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Request a sample in Outlook</a>
+      <a class="cta" href="mailto:hello@getfitoutwatch.com?subject=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue.">Request a free sample issue</a>
+    <span class="fb" style="display:none;flex-basis:100%;margin-top:8px;font-size:14px">No email app opened? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@getfitoutwatch.com&amp;su=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Open in Gmail</a> &middot; <a href="https://outlook.office.com/mail/deeplink/compose?to=hello%40getfitoutwatch.com&subject=Free%20sample%20issue&amp;body=Yes%2C%20please%20send%20a%20sample%20issue." target="_blank" rel="noopener">Open in Outlook</a> &middot; <a href="#" class="cp">Copy address</a></span>
     </div>
   </div>
 
@@ -144,6 +142,27 @@
       }
     });
   })();
+</script>
+<script>
+(function(){
+  var ad="hello@getfitoutwatch.com";
+  document.querySelectorAll('a.cta[href^="mailto:"]').forEach(function(a){
+    var fb=a.nextElementSibling;
+    a.addEventListener("click",function(){
+      setTimeout(function(){
+        if(document.hidden||!document.hasFocus()) return;
+        if(fb&&fb.classList.contains("fb")) fb.style.display="block";
+      },1500);
+    });
+  });
+  document.querySelectorAll("a.cp").forEach(function(c){
+    c.addEventListener("click",function(e){
+      e.preventDefault();
+      var done=function(){c.textContent="Copied";};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ad).then(done,done);}else{done();}
+    });
+  });
+})();
 </script>
 </body>
 </html>
