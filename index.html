@@ -28,14 +28,19 @@
   th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
   tr:last-child td { border-bottom:0; }
-  .stage { display:inline-block; background:var(--tint); color:var(--accent-dark); border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; white-space:nowrap; }
+  .stage { display:inline-block; border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; }
+  .st-filed { background:#e3eefb; color:#1d4f91; }
+  .st-review { background:#fdf0d2; color:#7a4e00; }
+  .st-approved { background:#e0f2e4; color:#1f6b34; }
+  .st-permit { background:#1f7a3d; color:#fff; }
+  .st-unk { background:#eceff1; color:#55606a; }
   .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin:14px 0; padding:0; list-style:none; counter-reset:s; }
   .steps li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 14px 4px; counter-increment:s; }
   .steps li::before { content:counter(s); display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:14px; margin-bottom:8px; }
   .steps strong { display:block; margin-bottom:4px; }
   .steps p { font-size:15px; color:#2b3742; }
-  ul.plain { padding-left:20px; margin:0 0 14px; }
-  ul.plain li { margin-bottom:6px; }
+  ul.plain { padding-left:0; margin:0 0 14px; }
+  ul.plain li { margin-bottom:8px; list-style:none; } ul.plain .stage { margin-right:8px; }
   details { border-bottom:1px solid var(--line); padding:10px 0; }
   summary { cursor:pointer; font-weight:600; }
   details p { margin:8px 0 0; color:#2b3742; font-size:16px; }
@@ -68,17 +73,18 @@
   <p class="small">Clicking the button opens your email app. If nothing opens, use Gmail or copy <span class="addr">hello@getfitoutwatch.com</span> and write &ldquo;yes&rdquo;. No form, no payment, and the sample is free.</p>
 
   <div class="card" aria-label="Preview of an issue">
-    <div class="card-title">A look inside: three projects from the sample issue (filed Nov 9 to Nov 20, 2026)</div>
+    <div class="card-title">A look inside: four projects from the sample issue (filed Nov 9 to Nov 25, 2026)</div>
     <table>
       <thead><tr><th>Address</th><th>Owner on filing</th><th>Filed</th><th>Filed cost</th><th>Stage</th></tr></thead>
       <tbody>
-        <tr><td>75 Varick St, Manhattan</td><td>Hines Interest LP</td><td>Nov 20</td><td>$12.7M</td><td><span class="stage">Filed, in review</span></td></tr>
-        <tr><td>981 8th Ave, Manhattan</td><td>C&amp;W</td><td>Nov 17</td><td>about $22.4M across 3 filings</td><td><span class="stage">In plan review</span></td></tr>
-        <tr><td>245 Park Ave, Manhattan</td><td>SL Green Realty Corp</td><td>Nov 9</td><td>$5.6M</td><td><span class="stage">Permits approved</span></td></tr>
+        <tr><td>11 Madison Ave, Manhattan</td><td>SL Green Realty Corp</td><td>Nov 25</td><td>$7.9M</td><td><span class="stage st-approved">Filing approved, no permits yet</span></td></tr>
+        <tr><td>75 Varick St, Manhattan</td><td>Hines Interest LP</td><td>Nov 20</td><td>$12.7M</td><td><span class="stage st-review">Filed, in review</span></td></tr>
+        <tr><td>422 Fulton St, Brooklyn</td><td>Tishman Speyer</td><td>Nov 20</td><td>$11.1M</td><td><span class="stage st-filed">Filed, awaiting review</span></td></tr>
+        <tr><td>245 Park Ave, Manhattan</td><td>SL Green Realty Corp</td><td>Nov 9</td><td>$5.6M</td><td><span class="stage st-permit">Permits approved</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small">The full sample has seven projects and names the contractor where the city has recorded one.</p>
+  <p class="small">The full sample has eight projects and names the contractor where the city has recorded one.</p>
 
   <h2>Who it is for</h2>
   <p>Trades, suppliers and vendors that sell into NYC office build-outs and want to know what is starting, and when to call. If you only need a list of every permit in the city, the raw city data is free; this is the filtered version, labeled by stage.</p>
@@ -92,9 +98,11 @@
 
   <h2>What the stage label means</h2>
   <ul class="plain">
-    <li><strong>Filed:</strong> the owner has submitted the project to the city. Earliest signal.</li>
-    <li><strong>In review:</strong> the city has not yet approved it.</li>
-    <li><strong>Permits approved:</strong> work can start, and a contractor is usually named. Later signal, so a timing cue rather than an open bid.</li>
+    <li><span class="stage st-filed">Filed</span> The owner has submitted the project to the city. Earliest signal.</li>
+    <li><span class="stage st-review">In review</span> The city has not yet approved it.</li>
+    <li><span class="stage st-approved">Filing approved</span> The city has approved the filing; no permits found yet.</li>
+    <li><span class="stage st-permit">Permits approved</span> Work can start, and a contractor is usually named. Later signal, so a timing cue rather than an open bid.</li>
+    <li><span class="stage st-unk">Stage unconfirmed</span> We could not confirm where it stands in the city records.</li>
   </ul>
 
   <h2>Questions</h2>
